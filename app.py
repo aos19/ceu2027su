@@ -17,7 +17,7 @@ HTML_PATH = BASE_DIR / "index.html"
 
 
 def file_to_data_uri(candidates: list[str]) -> str:
-    """Procura arquivos opcionais (foto ou música) na pasta e converte em Data URI."""
+    """Procura arquivo opcional de música na pasta e converte em Data URI."""
     for filename in candidates:
         path = BASE_DIR / filename
         if path.exists() and path.is_file():
@@ -33,17 +33,12 @@ def file_to_data_uri(candidates: list[str]) -> str:
 def load_app_html() -> str:
     html = HTML_PATH.read_text(encoding="utf-8")
 
-    # Suporte automático caso você adicione uma foto ou música na pasta do projeto
-    photo_uri = file_to_data_uri([
-        "foto.jpg", "foto.jpeg", "foto.png", "foto.webp",
-        "photo.jpg", "photo.jpeg", "photo.png", "photo.webp",
-    ])
+    # Suporte automático caso você adicione uma música na pasta do projeto
     audio_uri = file_to_data_uri([
         "musica.mp3", "musica.m4a", "musica.ogg", "musica.wav",
         "music.mp3", "music.m4a", "music.ogg", "music.wav",
     ])
 
-    html = html.replace("__CUSTOM_PHOTO_URL__", photo_uri)
     html = html.replace("__CUSTOM_AUDIO_URL__", audio_uri)
     return html
 

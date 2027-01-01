@@ -163,35 +163,7 @@
       transform: scale(0.86);
     }
 
-    .pill-btn {
-      height: 36px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(247, 226, 163, 0.34);
-      background: rgba(11, 15, 27, 0.56);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: var(--gold);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      transition: opacity 0.45s ease, transform 0.25s ease, background 0.25s ease;
-    }
-
-    .pill-btn:active {
-      transform: scale(0.95);
-    }
-
-    .pill-btn.hidden-soft {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-6px);
-    }
+    /* Botão de ícone */
 
     /* Tela Inicial / Título Flutuante */
     .intro-overlay {
@@ -462,240 +434,6 @@
       opacity: 1;
     }
 
-    /* Carta Final (Grand Finale Glassmorphism) */
-    .finale-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding:
-        calc(22px + var(--safe-top)) calc(18px + var(--safe-right)) calc(22px + var(--safe-bottom)) calc(18px + var(--safe-left));
-      background: radial-gradient(circle at 50% 45%, rgba(16, 21, 36, 0.22) 0%, rgba(9, 10, 15, 0.56) 100%);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .finale-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .finale-card {
-      position: relative;
-      width: 100%;
-      max-width: 420px;
-      max-height: calc(100dvh - 48px - var(--safe-top) - var(--safe-bottom));
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 28px 24px 24px;
-      border-radius: 26px;
-      background: linear-gradient(155deg, rgba(20, 26, 44, 0.74) 0%, rgba(12, 14, 24, 0.80) 100%);
-      border: 1px solid rgba(247, 226, 163, 0.42);
-      backdrop-filter: blur(18px) saturate(130%);
-      -webkit-backdrop-filter: blur(18px) saturate(130%);
-      box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.62),
-        0 0 42px rgba(247, 226, 163, 0.14),
-        inset 0 1px 0 rgba(255, 250, 240, 0.16);
-      text-align: center;
-      transform: translateY(28px) scale(0.94);
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .finale-backdrop.open .finale-card {
-      transform: translateY(0) scale(1);
-    }
-
-    /* Cantos decorativos dourados */
-    .finale-card::before,
-    .finale-card::after {
-      content: "✦";
-      position: absolute;
-      font-size: 11px;
-      color: rgba(247, 226, 163, 0.6);
-      pointer-events: none;
-    }
-
-    .finale-card::before {
-      top: 13px;
-      left: 16px;
-    }
-
-    .finale-card::after {
-      top: 13px;
-      right: 16px;
-    }
-
-    .finale-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 10px;
-      opacity: 0.92;
-    }
-
-    .finale-title {
-      font-family: 'Great Vibes', cursive;
-      font-weight: 400;
-      font-size: clamp(2.25rem, 9.2vw, 3rem);
-      line-height: 1.15;
-      background: linear-gradient(180deg, #fffdf8 10%, #f7e2a3 80%, #e0b868 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 18px rgba(247, 226, 163, 0.32));
-      margin-bottom: 16px;
-    }
-
-    /* Foto opcional do casal (ou selo estelar elegante quando sem foto) */
-    .finale-photo-frame {
-      width: 136px;
-      height: 136px;
-      margin: 0 auto 18px;
-      border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, rgba(247, 226, 163, 0.78), rgba(245, 184, 198, 0.45), rgba(247, 226, 163, 0.7));
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 26px rgba(247, 226, 163, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .finale-photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      display: block;
-    }
-
-    .finale-emblem {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: radial-gradient(circle at 50% 35%, #232b45 0%, #101424 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .finale-emblem svg {
-      width: 68px;
-      height: 68px;
-    }
-
-    .finale-divider {
-      width: 64px;
-      height: 1px;
-      margin: 0 auto 16px;
-      background: linear-gradient(90deg, transparent, rgba(247, 226, 163, 0.65), transparent);
-    }
-
-    .finale-message {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(1.06rem, 4.1vw, 1.18rem);
-      line-height: 1.62;
-      color: rgba(255, 250, 240, 0.92);
-      margin-bottom: 14px;
-    }
-
-    .finale-signature {
-      font-family: 'Great Vibes', cursive;
-      font-size: 1.85rem;
-      color: var(--gold);
-      margin: 6px 0 18px;
-      text-shadow: 0 0 14px rgba(247, 226, 163, 0.28);
-    }
-
-    .voucher-box {
-      padding: 13px 16px;
-      border-radius: 14px;
-      border: 1px dashed rgba(247, 226, 163, 0.48);
-      background: linear-gradient(135deg, rgba(247, 226, 163, 0.09) 0%, rgba(245, 184, 198, 0.07) 100%);
-      margin-bottom: 20px;
-    }
-
-    .voucher-label {
-      display: block;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 9.5px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 5px;
-    }
-
-    .voucher-text {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-size: 0.98rem;
-      line-height: 1.4;
-      color: var(--pearl);
-    }
-
-    .finale-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary,
-    .btn-ghost {
-      flex: 1 1 132px;
-      height: 44px;
-      border-radius: 999px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11.5px;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.25s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-    }
-
-    .btn-primary {
-      border: none;
-      background: linear-gradient(135deg, #f7e2a3 0%, #e4be73 55%, #f3c4ce 100%);
-      color: #161822;
-      box-shadow: 0 8px 22px rgba(247, 226, 163, 0.28);
-    }
-
-    .btn-ghost {
-      border: 1px solid rgba(247, 226, 163, 0.36);
-      background: rgba(255, 250, 240, 0.04);
-      color: var(--gold);
-    }
-
-    .btn-primary:active,
-    .btn-ghost:active {
-      transform: scale(0.96);
-    }
-
-    /* Scrollbar sutil dentro da carta em telas bem pequenas */
-    .finale-card::-webkit-scrollbar {
-      width: 4px;
-    }
-
-    .finale-card::-webkit-scrollbar-thumb {
-      background: rgba(247, 226, 163, 0.28);
-      border-radius: 999px;
-    }
-
     @media (prefers-reduced-motion: reduce) {
 
       .intro-cta,
@@ -792,11 +530,7 @@
 
   <!-- Controles discretos -->
   <div class="top-controls">
-    <div class="controls-group">
-      <button id="openLetterBtn" class="pill-btn hidden-soft" type="button" aria-label="Abrir carta final">
-        <span>✦</span><span>Ler carta</span>
-      </button>
-    </div>
+    <div class="controls-group"></div>
     <div class="controls-group">
       <button id="replayTopBtn" class="icon-btn hidden-soft" type="button" aria-label="Recomeçar" title="Recomeçar">
         <svg viewBox="0 0 24 24">
@@ -841,48 +575,11 @@
   <!-- Progresso das 12 estrelas -->
   <div id="progressBar" class="progress-bar" aria-hidden="true"></div>
 
-  <!-- Carta Final (Grand Finale) -->
-  <!-- <section id="finaleBackdrop" class="finale-backdrop" aria-modal="true" role="dialog" aria-labelledby="finaleTitle">
-    <article class="finale-card">
-      <div class="finale-badge"><span>✦</span><span id="finaleBadgeText">Feliz Ano Novo • 2027</span><span>✦</span></div>
-      <h2 id="finaleTitle" class="finale-title">Para você, meu amor</h2>
-
-      <div id="finalePhotoFrame" class="finale-photo-frame">
-        <!-- Preenchido via JS (foto personalizada ou selo estelar romântico) -->
-  <!-- </div>
-
-      <div class="finale-divider"></div>
-
-      <div id="finaleMessageWrap">
-        <p class="finale-message">
-          Cada estrela desse céu guarda um pedacinho de tudo o que eu sinto por você.
-          Obrigado por transformar os meus dias comuns nos momentos mais bonitos do ano.
-        </p>
-        <p class="finale-message">
-          Que 2027 nos traga ainda mais risadas, abraços apertados, paz e sonhos realizados lado a lado.
-          Você é o meu melhor lugar no mundo.
-        </p>
-      </div>
-
-      <div id="finaleSignature" class="finale-signature">Com todo o meu amor</div>
-
-      <div class="voucher-box">
-        <span class="voucher-label">✦ Presente Especial ✦</span>
-        <span id="voucherText" class="voucher-text">Vale um jantar especial na primeira semana do ano</span>
-      </div>
-
-      <div class="finale-actions">
-        <button id="admireSkyBtn" class="btn-ghost" type="button">Ver o céu</button>
-        <button id="replayBtn" class="btn-primary" type="button">↺ Recomeçar</button>
-      </div>
-    </article>
-  </section> -->
-
   <script>
     /* =========================================================================
        CONFIGURAÇÃO FÁCIL — Personalize aqui se quiser!
-       (O app.py do Streamlit também injeta automaticamente foto.jpg / musica.mp3
-       se você colocar esses arquivos na mesma pasta do projeto.)
+       (O app.py do Streamlit também injeta automaticamente musica.mp3
+       se você colocar esse arquivo na mesma pasta do projeto.)
        ========================================================================= */
     const CONFIG = {
       eyebrow: "Nosso Céu de 2027",
@@ -902,22 +599,11 @@
         "Sou muito feliz em ter te encontrado",
         "Eu te amo minha flor!"
       ],
-      finaleBadge: "Feliz Ano Novo • 2027",
-      finaleTitle: "Para você, meu amor",
-      finaleParagraphs: [
-        "Cada estrela desse céu guarda um pedacinho de tudo o que eu sinto por você. Obrigado por transformar os meus dias comuns nos momentos mais bonitos do ano.",
-        "Que 2027 nos traga ainda mais risadas, abraços apertados, paz e sonhos realizados lado a lado. Você é o meu melhor lugar no mundo."
-      ],
-      finaleSignature: "Com todo o meu amor",
-      voucherText: "Vale um jantar especial na primeira semana do ano",
-      // Opcional: link ou data URI base64 de uma foto do casal
-      customPhotoUrl: "__CUSTOM_PHOTO_URL__",
       // Opcional: link ou data URI base64 de uma música MP3 acústica/instrumental
       customAudioUrl: "__CUSTOM_AUDIO_URL__"
     };
 
-    // Limpa placeholders caso aberto diretamente como index.html
-    if (CONFIG.customPhotoUrl.startsWith("__CUSTOM_")) CONFIG.customPhotoUrl = "";
+    // Limpa placeholder caso aberto diretamente como index.html
     if (CONFIG.customAudioUrl.startsWith("__CUSTOM_")) CONFIG.customAudioUrl = "";
 
     /* =========================================================================
@@ -963,51 +649,11 @@
     const soundOnIcon = document.getElementById("soundOnIcon");
     const soundOffIcon = document.getElementById("soundOffIcon");
     const replayTopBtn = document.getElementById("replayTopBtn");
-    const openLetterBtn = document.getElementById("openLetterBtn");
-    const finaleBackdrop = document.getElementById("finaleBackdrop");
-    const admireSkyBtn = document.getElementById("admireSkyBtn");
-    const replayBtn = document.getElementById("replayBtn");
 
     /* Aplica textos do CONFIG */
     document.getElementById("introEyebrow").textContent = CONFIG.eyebrow;
     document.getElementById("introTitle").textContent = CONFIG.title;
     document.getElementById("introCtaText").textContent = CONFIG.cta;
-    document.getElementById("finaleBadgeText").textContent = CONFIG.finaleBadge;
-    document.getElementById("finaleTitle").textContent = CONFIG.finaleTitle;
-    document.getElementById("finaleSignature").textContent = CONFIG.finaleSignature;
-    document.getElementById("voucherText").textContent = CONFIG.voucherText;
-
-    const finaleMsgWrap = document.getElementById("finaleMessageWrap");
-    finaleMsgWrap.innerHTML = CONFIG.finaleParagraphs
-      .map(p => `<p class="finale-message">${p}</p>`)
-      .join("");
-
-    const photoFrame = document.getElementById("finalePhotoFrame");
-    if (CONFIG.customPhotoUrl) {
-      photoFrame.innerHTML = `<img src="${CONFIG.customPhotoUrl}" alt="Nossa foto" />`;
-    } else {
-      photoFrame.innerHTML = `
-        <div class="finale-emblem" aria-hidden="true">
-          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="heartGold" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#fffaf0" />
-                <stop offset="50%" stop-color="#f7e2a3" />
-                <stop offset="100%" stop-color="#f5b8c6" />
-              </linearGradient>
-            </defs>
-            <path d="M50 82C50 82 18 60 18 35C18 24 27 16 37 16C43.2 16 48 19.5 50 24.5C52 19.5 56.8 16 63 16C73 16 82 24 82 35C82 60 50 82 50 82Z"
-                  stroke="url(#heartGold)" stroke-width="2.2" fill="rgba(247,226,163,0.12)" />
-            <circle cx="37" cy="28" r="1.8" fill="#fffaf0" />
-            <circle cx="63" cy="28" r="1.8" fill="#f7e2a3" />
-            <circle cx="50" cy="48" r="2.2" fill="#f5b8c6" />
-            <circle cx="50" cy="76" r="1.5" fill="#f7e2a3" />
-            <path d="M37 28L50 48L63 28M50 48L50 76" stroke="rgba(247,226,163,0.45)" stroke-width="1" stroke-dasharray="2 3" />
-            <path d="M50 8L51.8 12.8L56.5 14.5L51.8 16.2L50 21L48.2 16.2L43.5 14.5L48.2 12.8Z" fill="#f7e2a3" opacity="0.85" />
-          </svg>
-        </div>
-      `;
-    }
 
     // Cria bolinhas de progresso
     const progressDots = [];
@@ -1028,7 +674,6 @@
     let started = false;
     let revealedCount = 0;
     let finaleTriggered = false;
-    let finaleCardShown = false;
     let constellationClosed = false;
     let constellationCloseAnim = 0;
     let lastPhraseTime = 0;
@@ -1888,7 +1533,7 @@
     }
 
     /* =========================================================================
-       GRAND FINALE — Show Automático (~5,5s) + Carta Glassmorphism
+       GRAND FINALE — Show Automático (~5,5s) + Céu Interativo
        ========================================================================= */
     function startGrandFinale() {
       sound.playFinaleChord();
@@ -1923,13 +1568,14 @@
         autoShowTimers.push(timer);
       });
 
-      // Após o ápice do show (~5.5s), surge suavemente a Carta Final
-      const cardTimer = setTimeout(() => {
-        finaleCardShown = true;
-        finaleBackdrop.classList.add("open");
-        openLetterBtn.classList.remove("hidden-soft");
+      // Após o ápice do show (~5.5s), mostra a dica sutil e mantém fogos suaves no céu
+      const afterShowTimer = setTimeout(() => {
+        skyHint.classList.add("visible");
+        const hideHintTimer = setTimeout(() => {
+          skyHint.classList.remove("visible");
+        }, 5200);
+        autoShowTimers.push(hideHintTimer);
 
-        // Mantém fogos ocasionais suaves atrás da carta
         if (bonusInterval) clearInterval(bonusInterval);
         bonusInterval = setInterval(() => {
           const tx = width * (0.14 + Math.random() * 0.72);
@@ -1943,7 +1589,7 @@
         }, 2900);
       }, 5450);
 
-      autoShowTimers.push(cardTimer);
+      autoShowTimers.push(afterShowTimer);
     }
 
     /* =========================================================================
@@ -2129,9 +1775,6 @@
         progressBar.classList.add("visible");
       }
 
-      // Se a carta final estiver aberta, não dispara atrás sem querer
-      if (finaleBackdrop.classList.contains("open")) return;
-
       // Ondinha dourada no local do toque
       ripples.push({ x: clientX, y: clientY, r: 4, alpha: 0.72 });
 
@@ -2190,19 +1833,7 @@
       sound.toggleMute();
     });
 
-    /* Botões da Carta Final e Replay */
-    admireSkyBtn.addEventListener("click", () => {
-      finaleBackdrop.classList.remove("open");
-      openLetterBtn.classList.remove("hidden-soft");
-      replayTopBtn.classList.remove("hidden-soft");
-      skyHint.classList.add("visible");
-      setTimeout(() => skyHint.classList.remove("visible"), 5200);
-    });
-
-    openLetterBtn.addEventListener("click", () => {
-      finaleBackdrop.classList.add("open");
-    });
-
+    /* Replay */
     function resetExperience() {
       autoShowTimers.forEach(t => clearTimeout(t));
       autoShowTimers = [];
@@ -2220,8 +1851,6 @@
       phraseStage.innerHTML = "";
       starTooltip.classList.remove("visible");
       skyHint.classList.remove("visible");
-      finaleBackdrop.classList.remove("open");
-      openLetterBtn.classList.add("hidden-soft");
       replayTopBtn.classList.add("hidden-soft");
       progressBar.classList.remove("visible");
       progressDots.forEach(d => d.classList.remove("lit"));
@@ -2229,7 +1858,6 @@
       started = false;
       revealedCount = 0;
       finaleTriggered = false;
-      finaleCardShown = false;
       constellationClosed = false;
       constellationCloseAnim = 0;
       lastPhraseTime = 0;
@@ -2242,7 +1870,6 @@
       introOverlay.classList.remove("fade-out");
     }
 
-    replayBtn.addEventListener("click", resetExperience);
     replayTopBtn.addEventListener("click", resetExperience);
   </script>
 </body>
