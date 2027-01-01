@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090a0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Nosso Céu de 2027 ✨</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-top: #090a0f;
+      --bg-mid: #101524;
+      --bg-bottom: #1b2735;
+      --bg-glow: #25203b;
+      --gold: #f7e2a3;
+      --gold-soft: rgba(247, 226, 163, 0.72);
+      --gold-dim: rgba(247, 226, 163, 0.28);
+      --rose: #f5b8c6;
+      --pearl: #fffaf0;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-top);
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--pearl);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      position: fixed;
+      inset: 0;
+    }
+
+    /* Fundo do céu com gradiente radial romântico */
+    .sky-backdrop {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 110% 70% at 50% 108%, rgba(44, 34, 68, 0.65) 0%, rgba(27, 39, 53, 0.55) 36%, rgba(16, 21, 36, 0.25) 68%, transparent 100%),
+        radial-gradient(circle at 80% 18%, rgba(235, 225, 200, 0.08) 0%, rgba(180, 200, 235, 0.03) 18%, transparent 45%),
+        radial-gradient(ellipse 130% 120% at 50% 0%, #090a0f 0%, #0d1220 48%, #1b2735 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Canvas principal dos fogos, estrelas e constelação */
+    #skyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      display: block;
+      cursor: pointer;
+    }
+
+    /* Silhueta minimalista no horizonte */
+    .horizon-wrapper {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      pointer-events: none;
+      line-height: 0;
+      filter: drop-shadow(0 -6px 22px rgba(247, 226, 163, 0.06));
+    }
+
+    .horizon-svg {
+      width: 100%;
+      height: clamp(92px, 18vh, 175px);
+      display: block;
+    }
+
+    /* Controles discretos no topo */
+    .top-controls {
+      position: fixed;
+      top: calc(14px + var(--safe-top));
+      left: calc(14px + var(--safe-left));
+      right: calc(14px + var(--safe-right));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .controls-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      pointer-events: auto;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 226, 163, 0.25);
+      background: rgba(11, 15, 27, 0.48);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.22s ease, background 0.25s ease, border-color 0.25s ease, opacity 0.45s ease;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .icon-btn:hover {
+      border-color: rgba(247, 226, 163, 0.52);
+      background: rgba(20, 26, 44, 0.68);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .icon-btn.hidden-soft {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.86);
+    }
+
+    .pill-btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 226, 163, 0.34);
+      background: rgba(11, 15, 27, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: opacity 0.45s ease, transform 0.25s ease, background 0.25s ease;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    .pill-btn.hidden-soft {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+    }
+
+    /* Tela Inicial / Título Flutuante */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 26px 14vh;
+      pointer-events: none;
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .intro-overlay.fade-out {
+      opacity: 0;
+      transform: translateY(-18px) scale(0.985);
+    }
+
+    .intro-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(10px, 2.7vw, 12px);
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(247, 226, 163, 0.78);
+      margin-bottom: 14px;
+      text-shadow: 0 0 18px rgba(247, 226, 163, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .intro-eyebrow::before,
+    .intro-eyebrow::after {
+      content: "";
+      display: inline-block;
+      width: 22px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(247, 226, 163, 0.65));
+    }
+
+    .intro-eyebrow::after {
+      background: linear-gradient(90deg, rgba(247, 226, 163, 0.65), transparent);
+    }
+
+    .intro-title {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+      font-size: clamp(2.55rem, 11vw, 4.4rem);
+      line-height: 1.15;
+      color: var(--pearl);
+      background: linear-gradient(180deg, #fffdf8 10%, #f9e8b8 68%, #e4be73 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 22px rgba(247, 226, 163, 0.38)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.65));
+      max-width: 14ch;
+      margin-bottom: 24px;
+    }
+
+    .intro-cta {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.08rem, 4.2vw, 1.32rem);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: rgba(255, 248, 232, 0.88);
+      text-shadow: 0 0 18px rgba(247, 226, 163, 0.45), 0 2px 8px rgba(0, 0, 0, 0.7);
+      animation: softPulse 2.8s ease-in-out infinite;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cta-spark {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px 3px rgba(247, 226, 163, 0.7), 0 0 26px 8px rgba(245, 184, 198, 0.28);
+      animation: sparkHalo 2.8s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 0.56; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+
+    @keyframes sparkHalo {
+      0%, 100% { transform: scale(0.85); opacity: 0.65; }
+      50% { transform: scale(1.3); opacity: 1; }
+    }
+
+    /* Indicador sutil das 12 estrelas (progresso) */
+    .progress-bar {
+      position: fixed;
+      bottom: calc(14px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(9, 10, 15, 0.36);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(247, 226, 163, 0.14);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .progress-bar.visible {
+      opacity: 1;
+    }
+
+    .progress-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 250, 240, 0.24);
+      transition: background 0.5s ease, transform 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .progress-dot.lit {
+      background: var(--gold);
+      transform: scale(1.28);
+      box-shadow: 0 0 8px rgba(247, 226, 163, 0.85);
+    }
+
+    /* Frase que aparece em destaque a cada explosão e depois voa até a constelação */
+    .phrase-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 11;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .flying-phrase {
+      position: fixed;
+      left: 50%;
+      top: 40%;
+      transform: translate(-50%, -50%) scale(0.75);
+      max-width: min(86vw, 460px);
+      text-align: center;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.24rem, 5.1vw, 1.85rem);
+      line-height: 1.4;
+      color: #fffdf7;
+      text-shadow:
+        0 0 12px rgba(247, 226, 163, 0.85),
+        0 0 30px rgba(245, 184, 198, 0.45),
+        0 3px 16px rgba(0, 0, 0, 0.85);
+      padding: 10px 18px;
+      opacity: 0;
+      will-change: transform, opacity, left, top;
+      pointer-events: none;
+    }
+
+    .flying-phrase.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flying-phrase.dock {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.16);
+      filter: blur(2px);
+      transition:
+        left 1.15s cubic-bezier(0.45, 0.05, 0.25, 1),
+        top 1.15s cubic-bezier(0.45, 0.05, 0.25, 1),
+        transform 1.15s cubic-bezier(0.45, 0.05, 0.25, 1),
+        opacity 1.05s ease 0.1s,
+        filter 1.05s ease;
+    }
+
+    /* Tooltip suave ao tocar em uma estrela da constelação */
+    .star-tooltip {
+      position: fixed;
+      z-index: 15;
+      left: 50%;
+      bottom: calc(58px + var(--safe-bottom));
+      transform: translate(-50%, 10px);
+      max-width: min(86vw, 390px);
+      padding: 10px 18px;
+      border-radius: 16px;
+      background: rgba(12, 16, 29, 0.76);
+      border: 1px solid rgba(247, 226, 163, 0.36);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(247, 226, 163, 0.14);
+      text-align: center;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      line-height: 1.4;
+      color: var(--pearl);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .star-tooltip.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .star-tooltip .tt-num {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-style: normal;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.82;
+      margin-bottom: 3px;
+    }
+
+    /* Sutil aviso pós-constelação antes da carta ou ao fechar a carta */
+    .sky-hint {
+      position: fixed;
+      left: 50%;
+      bottom: calc(52px + var(--safe-bottom));
+      transform: translateX(-50%);
+      z-index: 12;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      color: rgba(247, 226, 163, 0.75);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+      pointer-events: none;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+
+    .sky-hint.visible {
+      opacity: 1;
+    }
+
+    /* Carta Final (Grand Finale Glassmorphism) */
+    .finale-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding:
+        calc(22px + var(--safe-top))
+        calc(18px + var(--safe-right))
+        calc(22px + var(--safe-bottom))
+        calc(18px + var(--safe-left));
+      background: radial-gradient(circle at 50% 45%, rgba(16, 21, 36, 0.22) 0%, rgba(9, 10, 15, 0.56) 100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .finale-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .finale-card {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      max-height: calc(100dvh - 48px - var(--safe-top) - var(--safe-bottom));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 28px 24px 24px;
+      border-radius: 26px;
+      background: linear-gradient(155deg, rgba(20, 26, 44, 0.74) 0%, rgba(12, 14, 24, 0.80) 100%);
+      border: 1px solid rgba(247, 226, 163, 0.42);
+      backdrop-filter: blur(18px) saturate(130%);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.62),
+        0 0 42px rgba(247, 226, 163, 0.14),
+        inset 0 1px 0 rgba(255, 250, 240, 0.16);
+      text-align: center;
+      transform: translateY(28px) scale(0.94);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .finale-backdrop.open .finale-card {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Cantos decorativos dourados */
+    .finale-card::before,
+    .finale-card::after {
+      content: "✦";
+      position: absolute;
+      font-size: 11px;
+      color: rgba(247, 226, 163, 0.6);
+      pointer-events: none;
+    }
+
+    .finale-card::before {
+      top: 13px;
+      left: 16px;
+    }
+
+    .finale-card::after {
+      top: 13px;
+      right: 16px;
+    }
+
+    .finale-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+      opacity: 0.92;
+    }
+
+    .finale-title {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+      font-size: clamp(2.25rem, 9.2vw, 3rem);
+      line-height: 1.15;
+      background: linear-gradient(180deg, #fffdf8 10%, #f7e2a3 80%, #e0b868 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(247, 226, 163, 0.32));
+      margin-bottom: 16px;
+    }
+
+    /* Foto opcional do casal (ou selo estelar elegante quando sem foto) */
+    .finale-photo-frame {
+      width: 136px;
+      height: 136px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, rgba(247, 226, 163, 0.78), rgba(245, 184, 198, 0.45), rgba(247, 226, 163, 0.7));
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 26px rgba(247, 226, 163, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .finale-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .finale-emblem {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 35%, #232b45 0%, #101424 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .finale-emblem svg {
+      width: 68px;
+      height: 68px;
+    }
+
+    .finale-divider {
+      width: 64px;
+      height: 1px;
+      margin: 0 auto 16px;
+      background: linear-gradient(90deg, transparent, rgba(247, 226, 163, 0.65), transparent);
+    }
+
+    .finale-message {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.06rem, 4.1vw, 1.18rem);
+      line-height: 1.62;
+      color: rgba(255, 250, 240, 0.92);
+      margin-bottom: 14px;
+    }
+
+    .finale-signature {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.85rem;
+      color: var(--gold);
+      margin: 6px 0 18px;
+      text-shadow: 0 0 14px rgba(247, 226, 163, 0.28);
+    }
+
+    .voucher-box {
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px dashed rgba(247, 226, 163, 0.48);
+      background: linear-gradient(135deg, rgba(247, 226, 163, 0.09) 0%, rgba(245, 184, 198, 0.07) 100%);
+      margin-bottom: 20px;
+    }
+
+    .voucher-label {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    .voucher-text {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      line-height: 1.4;
+      color: var(--pearl);
+    }
+
+    .finale-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      flex: 1 1 132px;
+      height: 44px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-primary {
+      border: none;
+      background: linear-gradient(135deg, #f7e2a3 0%, #e4be73 55%, #f3c4ce 100%);
+      color: #161822;
+      box-shadow: 0 8px 22px rgba(247, 226, 163, 0.28);
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(247, 226, 163, 0.36);
+      background: rgba(255, 250, 240, 0.04);
+      color: var(--gold);
+    }
+
+    .btn-primary:active,
+    .btn-ghost:active {
+      transform: scale(0.96);
+    }
+
+    /* Scrollbar sutil dentro da carta em telas bem pequenas */
+    .finale-card::-webkit-scrollbar {
+      width: 4px;
+    }
+    .finale-card::-webkit-scrollbar-thumb {
+      background: rgba(247, 226, 163, 0.28);
+      border-radius: 999px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .intro-cta, .cta-spark {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky-backdrop" aria-hidden="true"></div>
+
+  <canvas id="skyCanvas" aria-label="Céu estrelado interativo"></canvas>
+
+  <!-- Silhueta minimalista no horizonte: colinas suaves, pinheiros e casal sentado olhando o céu -->
+  <div class="horizon-wrapper" aria-hidden="true">
+    <svg class="horizon-svg" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#111625" />
+          <stop offset="100%" stop-color="#0a0d16" />
+        </linearGradient>
+        <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#090b12" />
+          <stop offset="100%" stop-color="#040508" />
+        </linearGradient>
+      </defs>
+
+      <!-- Montanhas distantes -->
+      <path d="M0,170 Q140,120 310,152 T640,138 T950,148 Q1090,126 1200,156 L1200,220 L0,220 Z" fill="url(#hillFar)" opacity="0.92" />
+
+      <!-- Colina próxima com leve brilho de luar no contorno -->
+      <path d="M0,192 Q180,156 420,174 Q600,186 760,170 Q980,148 1200,184 L1200,220 L0,220 Z"
+            fill="url(#hillNear)" stroke="rgba(247,226,163,0.09)" stroke-width="1.2" />
+
+      <!-- Pinheiros delicados à esquerda -->
+      <g fill="#05070c">
+        <path d="M72,188 L84,142 L96,188 Z M75,168 L84,132 L93,168 Z" />
+        <path d="M104,186 L118,128 L132,186 Z M107,160 L118,116 L129,160 Z M111,140 L118,108 L125,140 Z" />
+        <path d="M140,182 L151,146 L162,182 Z M143,166 L151,136 L159,166 Z" />
+        <path d="M206,180 L215,152 L224,180 Z" />
+      </g>
+
+      <!-- Pinheiros delicados à direita -->
+      <g fill="#05070c">
+        <path d="M982,180 L992,148 L1002,180 Z" />
+        <path d="M1022,180 L1034,132 L1046,180 Z M1026,158 L1034,122 L1042,158 Z" />
+        <path d="M1066,182 L1081,118 L1096,182 Z M1070,154 L1081,106 L1092,154 Z M1074,132 L1081,96 L1088,132 Z" />
+        <path d="M1110,186 L1122,142 L1134,186 Z M1114,164 L1122,130 L1130,164 Z" />
+      </g>
+
+      <!-- Pinheiros enquadrando suavemente o casal (visíveis também no celular) -->
+      <g fill="#05070c">
+        <path d="M446,184 L457,140 L468,184 Z M449,164 L457,128 L465,164 Z" />
+        <path d="M474,185 L483,152 L492,185 Z" />
+        <path d="M708,182 L717,150 L726,182 Z" />
+        <path d="M734,180 L745,134 L756,180 Z M737,160 L745,122 L753,160 Z" />
+      </g>
+
+      <!-- Pequeno casal sentado lado a lado olhando para o céu -->
+      <g transform="translate(600, 178)" fill="#040508">
+        <!-- Graminha / pedra onde estão sentados -->
+        <ellipse cx="0" cy="4" rx="46" ry="8" fill="#040508" />
+        <!-- Silhueta esquerda (ele) -->
+        <ellipse cx="-11" cy="-9" rx="9" ry="11.5" transform="rotate(6 -11 -9)" />
+        <circle cx="-9" cy="-24" r="6.4" />
+        <path d="M-21,0 Q-19,-10 -8,-7 L-2,0 Z" />
+        <!-- Silhueta direita (ela, cabeça levemente encostada no ombro dele) -->
+        <ellipse cx="9" cy="-8" rx="8.2" ry="10.8" transform="rotate(-10 9 -8)" />
+        <circle cx="4.5" cy="-21.5" r="5.9" />
+        <!-- Cabelo esvoaçante suave -->
+        <path d="M6,-25 Q15,-22 14,-11 Q12,-8 9,-12 Q10,-18 5,-20 Z" />
+        <path d="M0,0 Q6,-10 19,-4 L20,1 Z" />
+        <!-- Contorno dourado sutilíssimo de luar sobre o casal -->
+        <path d="M-15,-28 Q-8,-32 -3,-25 Q4,-29 10,-22" fill="none" stroke="rgba(247,226,163,0.18)" stroke-width="0.9" stroke-linecap="round" />
+      </g>
+
+      <!-- Luzinhas minúsculas distantes na cidade (bem discretas) -->
+      <g fill="rgba(247,226,163,0.28)">
+        <circle cx="318" cy="166" r="1.0" />
+        <circle cx="332" cy="169" r="0.8" />
+        <circle cx="348" cy="167" r="0.9" />
+        <circle cx="362" cy="171" r="0.7" />
+        <circle cx="842" cy="164" r="0.9" />
+        <circle cx="858" cy="162" r="1.0" />
+        <circle cx="875" cy="165" r="0.7" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Controles discretos -->
+  <div class="top-controls">
+    <div class="controls-group">
+      <button id="openLetterBtn" class="pill-btn hidden-soft" type="button" aria-label="Abrir carta final">
+        <span>✦</span><span>Ler carta</span>
+      </button>
+    </div>
+    <div class="controls-group">
+      <button id="replayTopBtn" class="icon-btn hidden-soft" type="button" aria-label="Recomeçar" title="Recomeçar">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+      </button>
+      <button id="soundBtn" class="icon-btn" type="button" aria-label="Ativar ou silenciar som" title="Som">
+        <svg id="soundOnIcon" viewBox="0 0 24 24">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+          <path d="M19 5a9.5 9.5 0 0 1 0 14" />
+        </svg>
+        <svg id="soundOffIcon" viewBox="0 0 24 24" style="display:none;">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <line x1="22" y1="9" x2="16" y2="15" />
+          <line x1="16" y1="9" x2="22" y2="15" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Tela inicial minimalista -->
+  <header id="introOverlay" class="intro-overlay">
+    <div class="intro-eyebrow" id="introEyebrow">Nosso Céu de 2027</div>
+    <h1 class="intro-title" id="introTitle">Para o meu melhor motivo de comemorar 2026</h1>
+    <div class="intro-cta">
+      <span id="introCtaText">Toque no céu para acender o nosso ano...</span>
+      <span class="cta-spark" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <!-- Camada para as frases que surgem e depois voam até a constelação -->
+  <div id="phraseStage" class="phrase-stage" aria-live="polite"></div>
+
+  <!-- Tooltip ao tocar em qualquer estrela da constelação -->
+  <div id="starTooltip" class="star-tooltip" role="status"></div>
+
+  <!-- Dica sutil após finalizar -->
+  <div id="skyHint" class="sky-hint">Toque nas estrelas para reler ou no céu para soltar fogos ✦</div>
+
+  <!-- Progresso das 12 estrelas -->
+  <div id="progressBar" class="progress-bar" aria-hidden="true"></div>
+
+  <!-- Carta Final (Grand Finale) -->
+  <section id="finaleBackdrop" class="finale-backdrop" aria-modal="true" role="dialog" aria-labelledby="finaleTitle">
+    <article class="finale-card">
+      <div class="finale-badge"><span>✦</span><span id="finaleBadgeText">Feliz Ano Novo • 2027</span><span>✦</span></div>
+      <h2 id="finaleTitle" class="finale-title">Para você, meu amor</h2>
+
+      <div id="finalePhotoFrame" class="finale-photo-frame">
+        <!-- Preenchido via JS (foto personalizada ou selo estelar romântico) -->
+      </div>
+
+      <div class="finale-divider"></div>
+
+      <div id="finaleMessageWrap">
+        <p class="finale-message">
+          Cada estrela desse céu guarda um pedacinho de tudo o que eu sinto por você.
+          Obrigado por transformar os meus dias comuns nos momentos mais bonitos do ano.
+        </p>
+        <p class="finale-message">
+          Que 2027 nos traga ainda mais risadas, abraços apertados, paz e sonhos realizados lado a lado.
+          Você é o meu melhor lugar no mundo.
+        </p>
+      </div>
+
+      <div id="finaleSignature" class="finale-signature">Com todo o meu amor</div>
+
+      <div class="voucher-box">
+        <span class="voucher-label">✦ Presente Especial ✦</span>
+        <span id="voucherText" class="voucher-text">Vale um jantar especial na primeira semana do ano</span>
+      </div>
+
+      <div class="finale-actions">
+        <button id="admireSkyBtn" class="btn-ghost" type="button">Ver o céu</button>
+        <button id="replayBtn" class="btn-primary" type="button">↺ Recomeçar</button>
+      </div>
+    </article>
+  </section>
+
+  <script>
+    /* =========================================================================
+       CONFIGURAÇÃO FÁCIL — Personalize aqui se quiser!
+       (O app.py do Streamlit também injeta automaticamente foto.jpg / musica.mp3
+       se você colocar esses arquivos na mesma pasta do projeto.)
+       ========================================================================= */
+    const CONFIG = {
+      eyebrow: "Nosso Céu de 2027",
+      title: "Para o meu melhor motivo de comemorar 2026",
+      cta: "Toque no céu para acender o nosso ano...",
+      phrases: [
+        "Minha linda princesa..",
+        "Antes do ano acabar",
+        "Quero te dizer..",
+        "Para mim..",
+        "Você brilha mais do que a lua mais cheia",
+        "E mais do que o melhor fogo de artifício",
+        "Quero que nossas mãos fiquem juntas para sempre",
+        "E que nossos corações batam um pelo o outro",
+        "Todos os dias que estou com você sempre ficarão no meu coração",
+        "E quero repetir momentos assim com você em todos os anos que vierem",
+        "Sou muito feliz em ter te encontrado",
+        "Eu te amo minha flor!"
+      ],
+      finaleBadge: "Feliz Ano Novo • 2027",
+      finaleTitle: "Para você, meu amor",
+      finaleParagraphs: [
+        "Cada estrela desse céu guarda um pedacinho de tudo o que eu sinto por você. Obrigado por transformar os meus dias comuns nos momentos mais bonitos do ano.",
+        "Que 2027 nos traga ainda mais risadas, abraços apertados, paz e sonhos realizados lado a lado. Você é o meu melhor lugar no mundo."
+      ],
+      finaleSignature: "Com todo o meu amor",
+      voucherText: "Vale um jantar especial na primeira semana do ano",
+      // Opcional: link ou data URI base64 de uma foto do casal
+      customPhotoUrl: "__CUSTOM_PHOTO_URL__",
+      // Opcional: link ou data URI base64 de uma música MP3 acústica/instrumental
+      customAudioUrl: "__CUSTOM_AUDIO_URL__"
+    };
+
+    // Limpa placeholders caso aberto diretamente como index.html
+    if (CONFIG.customPhotoUrl.startsWith("__CUSTOM_")) CONFIG.customPhotoUrl = "";
+    if (CONFIG.customAudioUrl.startsWith("__CUSTOM_")) CONFIG.customAudioUrl = "";
+
+    /* =========================================================================
+       PALETA ROMÂNTICA
+       ========================================================================= */
+    const ROMANTIC_PALETTE = [
+      { hex: "#f7e2a3", rgb: "247, 226, 163" }, // Dourado champagne
+      { hex: "#e6c27a", rgb: "230, 194, 122" }, // Ouro suave
+      { hex: "#f5b8c6", rgb: "245, 184, 198" }, // Rosé
+      { hex: "#ffd4de", rgb: "255, 212, 222" }, // Rosé claro
+      { hex: "#fffaf0", rgb: "255, 250, 240" }, // Branco brilhante pérola
+      { hex: "#d3b8f5", rgb: "211, 184, 245" }, // Lilás suave
+      { hex: "#b3d9ff", rgb: "179, 217, 255" }  // Azul-celeste
+    ];
+
+    // Coreografia de tipos de explosão para cada uma das 12 frases
+    const CHOREOGRAPHY = [
+      "chrysanthemum", // 1
+      "willow",        // 2
+      "ring",          // 3
+      "chrysanthemum", // 4
+      "heart",         // 5 - brilha mais que a lua
+      "star",          // 6 - melhor fogo de artifício
+      "willow",        // 7
+      "heart",         // 8 - corações batam um pelo outro
+      "ring",          // 9
+      "chrysanthemum", // 10
+      "star",          // 11
+      "heart"          // 12 - Eu te amo minha flor!
+    ];
+
+    /* =========================================================================
+       REFERÊNCIAS DOM
+       ========================================================================= */
+    const canvas = document.getElementById("skyCanvas");
+    const ctx = canvas.getContext("2d");
+    const introOverlay = document.getElementById("introOverlay");
+    const phraseStage = document.getElementById("phraseStage");
+    const progressBar = document.getElementById("progressBar");
+    const starTooltip = document.getElementById("starTooltip");
+    const skyHint = document.getElementById("skyHint");
+    const soundBtn = document.getElementById("soundBtn");
+    const soundOnIcon = document.getElementById("soundOnIcon");
+    const soundOffIcon = document.getElementById("soundOffIcon");
+    const replayTopBtn = document.getElementById("replayTopBtn");
+    const openLetterBtn = document.getElementById("openLetterBtn");
+    const finaleBackdrop = document.getElementById("finaleBackdrop");
+    const admireSkyBtn = document.getElementById("admireSkyBtn");
+    const replayBtn = document.getElementById("replayBtn");
+
+    /* Aplica textos do CONFIG */
+    document.getElementById("introEyebrow").textContent = CONFIG.eyebrow;
+    document.getElementById("introTitle").textContent = CONFIG.title;
+    document.getElementById("introCtaText").textContent = CONFIG.cta;
+    document.getElementById("finaleBadgeText").textContent = CONFIG.finaleBadge;
+    document.getElementById("finaleTitle").textContent = CONFIG.finaleTitle;
+    document.getElementById("finaleSignature").textContent = CONFIG.finaleSignature;
+    document.getElementById("voucherText").textContent = CONFIG.voucherText;
+
+    const finaleMsgWrap = document.getElementById("finaleMessageWrap");
+    finaleMsgWrap.innerHTML = CONFIG.finaleParagraphs
+      .map(p => `<p class="finale-message">${p}</p>`)
+      .join("");
+
+    const photoFrame = document.getElementById("finalePhotoFrame");
+    if (CONFIG.customPhotoUrl) {
+      photoFrame.innerHTML = `<img src="${CONFIG.customPhotoUrl}" alt="Nossa foto" />`;
+    } else {
+      photoFrame.innerHTML = `
+        <div class="finale-emblem" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="heartGold" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fffaf0" />
+                <stop offset="50%" stop-color="#f7e2a3" />
+                <stop offset="100%" stop-color="#f5b8c6" />
+              </linearGradient>
+            </defs>
+            <path d="M50 82C50 82 18 60 18 35C18 24 27 16 37 16C43.2 16 48 19.5 50 24.5C52 19.5 56.8 16 63 16C73 16 82 24 82 35C82 60 50 82 50 82Z"
+                  stroke="url(#heartGold)" stroke-width="2.2" fill="rgba(247,226,163,0.12)" />
+            <circle cx="37" cy="28" r="1.8" fill="#fffaf0" />
+            <circle cx="63" cy="28" r="1.8" fill="#f7e2a3" />
+            <circle cx="50" cy="48" r="2.2" fill="#f5b8c6" />
+            <circle cx="50" cy="76" r="1.5" fill="#f7e2a3" />
+            <path d="M37 28L50 48L63 28M50 48L50 76" stroke="rgba(247,226,163,0.45)" stroke-width="1" stroke-dasharray="2 3" />
+            <path d="M50 8L51.8 12.8L56.5 14.5L51.8 16.2L50 21L48.2 16.2L43.5 14.5L48.2 12.8Z" fill="#f7e2a3" opacity="0.85" />
+          </svg>
+        </div>
+      `;
+    }
+
+    // Cria bolinhas de progresso
+    const progressDots = [];
+    for (let i = 0; i < CONFIG.phrases.length; i++) {
+      const dot = document.createElement("span");
+      dot.className = "progress-dot";
+      progressBar.appendChild(dot);
+      progressDots.push(dot);
+    }
+
+    /* =========================================================================
+       ESTADO DA APLICAÇÃO
+       ========================================================================= */
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    let started = false;
+    let revealedCount = 0;
+    let finaleTriggered = false;
+    let finaleCardShown = false;
+    let constellationClosed = false;
+    let constellationCloseAnim = 0;
+    let lastPhraseTime = 0;
+    let tooltipTimer = null;
+    let autoShowTimers = [];
+    let activePhraseTimers = [];
+    let bonusInterval = null;
+    let skyFlash = { alpha: 0, rgb: "247, 226, 163", x: 0.5, y: 0.35 };
+
+    // Entidades gráficas
+    let bgStars = [];
+    let shootingStars = [];
+    let nextShootingStarAt = 2400;
+    let rockets = [];
+    let particles = [];
+    let ripples = [];
+    let constellationPoints = [];
+    let litNodes = []; // { index, active, glow, twinklePhase, appearProgress }
+
+    /* =========================================================================
+       ÁUDIO SINTÉTICO EMOCIONAL (Web Audio API) + Suporte opcional a MP3
+       ========================================================================= */
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.reverbNode = null;
+        this.muted = false;
+        this.musicStarted = false;
+        this.pianoTimer = null;
+        this.chordIdx = 0;
+        this.customAudio = null;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = this.muted ? 0 : 0.85;
+          this.masterGain.connect(this.ctx.destination);
+          this.reverbNode = this.createReverb(2.6, 2.2);
+          this.reverbNode.connect(this.masterGain);
+        }
+        if (this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+        if (!this.musicStarted) {
+          this.musicStarted = true;
+          this.startMusic();
+        }
+      }
+
+      createReverb(seconds, decay) {
+        const rate = this.ctx.sampleRate;
+        const length = rate * seconds;
+        const impulse = this.ctx.createBuffer(2, length, rate);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = impulse.getChannelData(ch);
+          for (let i = 0; i < length; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
+          }
+        }
+        const convolver = this.ctx.createConvolver();
+        convolver.buffer = impulse;
+        const wet = this.ctx.createGain();
+        wet.gain.value = 0.42;
+        convolver.connect(wet);
+        return convolver;
+      }
+
+      toggleMute() {
+        this.muted = !this.muted;
+        if (this.masterGain && this.ctx) {
+          const now = this.ctx.currentTime;
+          this.masterGain.gain.cancelScheduledValues(now);
+          this.masterGain.gain.setTargetAtTime(this.muted ? 0 : 0.85, now, 0.08);
+        }
+        if (this.customAudio) {
+          this.customAudio.muted = this.muted;
+        }
+        soundOnIcon.style.display = this.muted ? "none" : "block";
+        soundOffIcon.style.display = this.muted ? "block" : "none";
+      }
+
+      startMusic() {
+        if (CONFIG.customAudioUrl) {
+          this.customAudio = new Audio(CONFIG.customAudioUrl);
+          this.customAudio.loop = true;
+          this.customAudio.volume = 0.34;
+          this.customAudio.muted = this.muted;
+          this.customAudio.play().catch(() => {
+            this.startAmbientPiano();
+          });
+          return;
+        }
+        this.startAmbientPiano();
+      }
+
+      startAmbientPiano() {
+        if (!this.ctx || this.pianoTimer) return;
+        // Progressão romântica suave: Cmaj9 -> Am9 -> Fmaj9 -> G6add9
+        const chords = [
+          [261.63, 329.63, 392.00, 493.88, 587.33],
+          [220.00, 261.63, 329.63, 392.00, 493.88],
+          [174.61, 220.00, 261.63, 329.63, 392.00],
+          [196.00, 246.94, 293.66, 329.63, 440.00]
+        ];
+        const playBar = () => {
+          if (!this.ctx || this.ctx.state !== "running") return;
+          const chord = chords[this.chordIdx % chords.length];
+          this.chordIdx++;
+          const baseTime = this.ctx.currentTime + 0.05;
+          // Nota grave sustentada
+          this.playPianoNote(chord[0] * 0.5, baseTime, 4.6, 0.07);
+          // Arpejo calmo
+          chord.forEach((freq, i) => {
+            const delay = i * 0.55 + (Math.random() * 0.08 - 0.04);
+            this.playPianoNote(freq, baseTime + delay, 3.6, i === 0 ? 0.065 : 0.052);
+          });
+          // Nota alta delicada ocasional
+          if (Math.random() < 0.72) {
+            const sparkleNote = chord[Math.floor(Math.random() * 3) + 2] * 2;
+            this.playPianoNote(sparkleNote, baseTime + 2.85, 3.2, 0.028);
+          }
+        };
+        playBar();
+        this.pianoTimer = setInterval(playBar, 4600);
+      }
+
+      playPianoNote(freq, time, duration, volume) {
+        if (!this.ctx) return;
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const env = this.ctx.createGain();
+
+        osc1.type = "triangle";
+        osc1.frequency.setValueAtTime(freq, time);
+        osc2.type = "sine";
+        osc2.frequency.setValueAtTime(freq * 2, time);
+
+        const overtoneGain = this.ctx.createGain();
+        overtoneGain.gain.value = 0.2;
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(1400, time);
+        filter.frequency.exponentialRampToValueAtTime(480, time + duration);
+
+        env.gain.setValueAtTime(0.0001, time);
+        env.gain.linearRampToValueAtTime(volume, time + 0.045);
+        env.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+
+        osc1.connect(filter);
+        osc2.connect(overtoneGain);
+        overtoneGain.connect(filter);
+        filter.connect(env);
+        env.connect(this.masterGain);
+        if (this.reverbNode) env.connect(this.reverbNode);
+
+        osc1.start(time);
+        osc2.start(time);
+        osc1.stop(time + duration + 0.1);
+        osc2.stop(time + duration + 0.1);
+      }
+
+      playLaunch() {
+        if (!this.ctx || this.muted || this.ctx.state !== "running") return;
+        const now = this.ctx.currentTime;
+        const dur = 0.42;
+        const buffer = this.createNoiseBuffer(dur);
+        const src = this.ctx.createBufferSource();
+        src.buffer = buffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.Q.value = 5.5;
+        filter.frequency.setValueAtTime(520, now);
+        filter.frequency.exponentialRampToValueAtTime(1850, now + dur);
+
+        const env = this.ctx.createGain();
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.032, now + 0.09);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        src.connect(filter);
+        filter.connect(env);
+        env.connect(this.masterGain);
+        src.start(now);
+        src.stop(now + dur + 0.05);
+      }
+
+      playBurst(soft = false) {
+        if (!this.ctx || this.muted || this.ctx.state !== "running") return;
+        const now = this.ctx.currentTime;
+        const scale = soft ? 0.55 : 0.85;
+
+        // Thump grave distante e suave
+        const osc = this.ctx.createOscillator();
+        const oscEnv = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(118 + Math.random() * 18, now);
+        osc.frequency.exponentialRampToValueAtTime(34, now + 0.36);
+        oscEnv.gain.setValueAtTime(0.0001, now);
+        oscEnv.gain.linearRampToValueAtTime(0.14 * scale, now + 0.015);
+        oscEnv.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+        osc.connect(oscEnv);
+        oscEnv.connect(this.masterGain);
+        osc.start(now);
+        osc.stop(now + 0.45);
+
+        // Estouro macio de ruído filtrado
+        const dur = 0.65;
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.createNoiseBuffer(dur);
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(1200 + Math.random() * 500, now);
+        filter.frequency.exponentialRampToValueAtTime(180, now + dur);
+        const env = this.ctx.createGain();
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.12 * scale, now + 0.018);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        src.connect(filter);
+        filter.connect(env);
+        env.connect(this.masterGain);
+        if (this.reverbNode) env.connect(this.reverbNode);
+        src.start(now);
+        src.stop(now + dur + 0.05);
+
+        // Pequenos estalinhos cintilantes
+        const crackles = soft ? 3 : 5;
+        for (let i = 0; i < crackles; i++) {
+          const t = now + 0.14 + Math.random() * 0.48;
+          const cSrc = this.ctx.createBufferSource();
+          cSrc.buffer = this.createNoiseBuffer(0.05);
+          const hp = this.ctx.createBiquadFilter();
+          hp.type = "bandpass";
+          hp.frequency.value = 2400 + Math.random() * 2200;
+          hp.Q.value = 2;
+          const cEnv = this.ctx.createGain();
+          cEnv.gain.setValueAtTime(0.0001, t);
+          cEnv.gain.linearRampToValueAtTime(0.025 * scale, t + 0.005);
+          cEnv.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+          cSrc.connect(hp);
+          hp.connect(cEnv);
+          cEnv.connect(this.masterGain);
+          cSrc.start(t);
+          cSrc.stop(t + 0.06);
+        }
+      }
+
+      playChime(stepIndex) {
+        if (!this.ctx || this.muted || this.ctx.state !== "running") return;
+        const scaleNotes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51];
+        const freq = scaleNotes[stepIndex % scaleNotes.length];
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const env = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.045, now + 0.02);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+        osc.connect(env);
+        env.connect(this.masterGain);
+        if (this.reverbNode) env.connect(this.reverbNode);
+        osc.start(now);
+        osc.stop(now + 1.9);
+      }
+
+      playFinaleChord() {
+        if (!this.ctx || this.muted || this.ctx.state !== "running") return;
+        const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 659.25, 783.99];
+        const now = this.ctx.currentTime;
+        notes.forEach((n, i) => {
+          this.playPianoNote(n, now + i * 0.14, 5.2, 0.055);
+        });
+      }
+
+      createNoiseBuffer(duration) {
+        const length = Math.max(1, Math.floor(this.ctx.sampleRate * duration));
+        const buffer = this.ctx.createBuffer(1, length, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < length; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+        return buffer;
+      }
+    }
+
+    const sound = new SoundEngine();
+
+    /* =========================================================================
+       GEOMETRIA DA CONSTELAÇÃO DE CORAÇÃO (12 pontos)
+       ========================================================================= */
+    function computeConstellationPoints() {
+      const count = CONFIG.phrases.length;
+      const cx = width * 0.5;
+      // Posiciona o coração na porção nobre superior-central do céu
+      const cy = Math.min(height * 0.34, height - 240);
+      const heartRadius = Math.min(width * 0.0225, height * 0.0155, 13.5);
+      const safeRadius = Math.max(heartRadius, 6.2);
+
+      const pts = [];
+      for (let i = 0; i < count; i++) {
+        // Começa no topo central (t = 0) e dá a volta suave no coração
+        const t = (i / count) * Math.PI * 2;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        pts.push({
+          x: cx + hx * safeRadius,
+          y: cy + hy * safeRadius
+        });
+      }
+      constellationPoints = pts;
+    }
+
+    /* =========================================================================
+       REDIMENSIONAMENTO E ESTRELAS DE FUNDO
+       ========================================================================= */
+    function generateBgStars() {
+      const starCount = Math.min(180, Math.max(95, Math.floor((width * height) / 4800)));
+      bgStars = [];
+      for (let i = 0; i < starCount; i++) {
+        const hueRoll = Math.random();
+        let color = "255, 250, 240";
+        if (hueRoll > 0.72 && hueRoll <= 0.88) color = "247, 226, 163";
+        else if (hueRoll > 0.88) color = "185, 215, 255";
+
+        bgStars.push({
+          x: Math.random() * width,
+          y: Math.random() * (height * 0.84),
+          r: Math.random() * 1.45 + 0.35,
+          baseAlpha: Math.random() * 0.55 + 0.25,
+          speed: Math.random() * 0.0022 + 0.0008,
+          phase: Math.random() * Math.PI * 2,
+          color
+        });
+      }
+    }
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      generateBgStars();
+      computeConstellationPoints();
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+
+    /* =========================================================================
+       DESENHO DA LUA DELICADA
+       ========================================================================= */
+    function drawMoon(time) {
+      const mx = width * 0.81;
+      const my = Math.max(76, height * 0.14);
+      const mr = Math.min(26, Math.max(17, width * 0.048));
+      const pulse = 1 + Math.sin(time * 0.0008) * 0.035;
+
+      // Halo atmosférico suave
+      const halo = ctx.createRadialGradient(mx, my, mr * 0.6, mx, my, mr * 4.5 * pulse);
+      halo.addColorStop(0, "rgba(255, 245, 214, 0.22)");
+      halo.addColorStop(0.35, "rgba(247, 226, 163, 0.08)");
+      halo.addColorStop(1, "rgba(247, 226, 163, 0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(mx, my, mr * 4.5 * pulse, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Disco lunar suave
+      const moonGrad = ctx.createRadialGradient(mx - mr * 0.3, my - mr * 0.3, mr * 0.1, mx, my, mr);
+      moonGrad.addColorStop(0, "#fffdf5");
+      moonGrad.addColorStop(0.7, "#f5ead0");
+      moonGrad.addColorStop(1, "#dfd0aa");
+      ctx.fillStyle = moonGrad;
+      ctx.beginPath();
+      ctx.arc(mx, my, mr, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Sombra sutil para criar sensação crescente/cheia poética
+      ctx.fillStyle = "rgba(18, 22, 38, 0.22)";
+      ctx.beginPath();
+      ctx.arc(mx - mr * 0.18, my + mr * 0.12, mr * 0.28, 0, Math.PI * 2);
+      ctx.arc(mx + mr * 0.3, my - mr * 0.16, mr * 0.18, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    /* =========================================================================
+       ESTRELAS CADENTES
+       ========================================================================= */
+    function spawnShootingStar() {
+      const fromRight = Math.random() < 0.6;
+      const startX = fromRight ? width * (0.45 + Math.random() * 0.55) : width * (Math.random() * 0.5);
+      const startY = height * (0.04 + Math.random() * 0.26);
+      const angle = fromRight ? Math.PI - (0.35 + Math.random() * 0.25) : 0.35 + Math.random() * 0.25;
+      const speed = 7 + Math.random() * 4.5;
+      shootingStars.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1,
+        decay: 0.016 + Math.random() * 0.01,
+        len: 75 + Math.random() * 55
+      });
+    }
+
+    function updateAndDrawShootingStars(now) {
+      if (now >= nextShootingStarAt) {
+        spawnShootingStar();
+        nextShootingStarAt = now + 5200 + Math.random() * 7200;
+      }
+
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const s = shootingStars[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.life -= s.decay;
+        if (s.life <= 0) {
+          shootingStars.splice(i, 1);
+          continue;
+        }
+        const mag = Math.hypot(s.vx, s.vy);
+        const tx = s.x - (s.vx / mag) * s.len;
+        const ty = s.y - (s.vy / mag) * s.len;
+
+        const grad = ctx.createLinearGradient(s.x, s.y, tx, ty);
+        grad.addColorStop(0, `rgba(255, 250, 240, ${s.life * 0.92})`);
+        grad.addColorStop(0.35, `rgba(247, 226, 163, ${s.life * 0.45})`);
+        grad.addColorStop(1, "rgba(247, 226, 163, 0)");
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.6;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(255, 252, 242, ${s.life})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    /* =========================================================================
+       FOGOS DE ARTIFÍCIO & FORMAS PARAMÉTRICAS
+       ========================================================================= */
+    function pickColor(excludeRgb = null) {
+      const candidates = excludeRgb
+        ? ROMANTIC_PALETTE.filter(c => c.rgb !== excludeRgb)
+        : ROMANTIC_PALETTE;
+      return candidates[Math.floor(Math.random() * candidates.length)];
+    }
+
+    function launchFirework(targetX, targetY, options = {}) {
+      const startX = options.startX !== undefined
+        ? options.startX
+        : Math.max(width * 0.14, Math.min(width * 0.86, targetX + (Math.random() * 70 - 35)));
+      const startY = height - 28;
+      const clampedY = Math.max(height * 0.12, Math.min(height * 0.62, targetY));
+      const clampedX = Math.max(36, Math.min(width - 36, targetX));
+
+      const color = options.color || pickColor();
+      const shape = options.shape || "chrysanthemum";
+      const duration = options.fast ? 26 : 34;
+
+      sound.playLaunch();
+
+      rockets.push({
+        x: startX,
+        y: startY,
+        startX,
+        startY,
+        targetX: clampedX,
+        targetY: clampedY,
+        progress: 0,
+        speed: 1 / duration,
+        curveOffset: (Math.random() - 0.5) * 42,
+        color,
+        shape,
+        trail: [],
+        phraseIndex: options.phraseIndex !== undefined ? options.phraseIndex : null,
+        soft: Boolean(options.soft),
+        scale: options.scale || 1
+      });
+    }
+
+    function explodeRocket(rocket) {
+      const { targetX: x, targetY: y, color, shape, scale, soft, phraseIndex } = rocket;
+      const secondColor = pickColor(color.rgb);
+
+      // Flash suave atmosférico no céu
+      skyFlash.alpha = soft ? 0.10 : 0.17;
+      skyFlash.rgb = color.rgb;
+      skyFlash.x = x / width;
+      skyFlash.y = y / height;
+
+      sound.playBurst(soft);
+
+      // Cria partículas conforme a forma paramétrica escolhida
+      if (shape === "heart") {
+        const layers = [
+          { count: 64, factor: 0.25 * scale, col: color, size: 2.3 },
+          { count: 38, factor: 0.14 * scale, col: secondColor, size: 1.7 }
+        ];
+        layers.forEach(layer => {
+          for (let i = 0; i < layer.count; i++) {
+            const t = (i / layer.count) * Math.PI * 2;
+            const hx = 16 * Math.pow(Math.sin(t), 3);
+            const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            const jitter = 0.94 + Math.random() * 0.12;
+            addParticle(x, y, hx * layer.factor * jitter, hy * layer.factor * jitter, layer.col, {
+              size: layer.size,
+              drag: 0.962,
+              gravity: 0.032,
+              decay: 0.0085 + Math.random() * 0.0035,
+              twinkle: true
+            });
+          }
+        });
+      } else if (shape === "star") {
+        const points = 5;
+        const count = 88;
+        const baseSpeed = 4.6 * scale;
+        for (let i = 0; i < count; i++) {
+          const theta = (i / count) * Math.PI * 2 - Math.PI / 2;
+          const wave = Math.cos(points * theta);
+          // Raio estelar nítido com 5 pontas
+          const r = 0.48 + 0.52 * Math.pow((wave + 1) / 2, 1.8);
+          const speed = baseSpeed * r * (0.95 + Math.random() * 0.08);
+          addParticle(x, y, Math.cos(theta) * speed, Math.sin(theta) * speed, i % 3 === 0 ? secondColor : color, {
+            size: 2.2,
+            drag: 0.96,
+            gravity: 0.034,
+            decay: 0.009 + Math.random() * 0.003,
+            twinkle: true
+          });
+        }
+        // Núcleo cintilante
+        for (let i = 0; i < 18; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = (0.8 + Math.random() * 1.4) * scale;
+          addParticle(x, y, Math.cos(a) * sp, Math.sin(a) * sp, ROMANTIC_PALETTE[4], {
+            size: 1.5,
+            drag: 0.95,
+            gravity: 0.02,
+            decay: 0.015,
+            twinkle: true
+          });
+        }
+      } else if (shape === "willow") {
+        const gold = ROMANTIC_PALETTE[0];
+        const count = 82;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = (1.6 + Math.random() * 3.8) * scale;
+          addParticle(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, i % 4 === 0 ? color : gold, {
+            size: 1.9,
+            drag: 0.955,
+            gravity: 0.068,
+            decay: 0.0068 + Math.random() * 0.0032,
+            longTrail: true,
+            twinkle: true
+          });
+        }
+      } else if (shape === "ring") {
+        const outer = 56;
+        const inner = 32;
+        for (let i = 0; i < outer; i++) {
+          const a = (i / outer) * Math.PI * 2;
+          const sp = 4.0 * scale * (0.96 + Math.random() * 0.08);
+          addParticle(x, y, Math.cos(a) * sp, Math.sin(a) * sp, color, {
+            size: 2.2,
+            drag: 0.96,
+            gravity: 0.036,
+            decay: 0.01 + Math.random() * 0.003,
+            twinkle: true
+          });
+        }
+        for (let i = 0; i < inner; i++) {
+          const a = (i / inner) * Math.PI * 2;
+          const sp = 2.1 * scale * (0.95 + Math.random() * 0.1);
+          addParticle(x, y, Math.cos(a) * sp, Math.sin(a) * sp, secondColor, {
+            size: 1.7,
+            drag: 0.958,
+            gravity: 0.03,
+            decay: 0.011 + Math.random() * 0.003
+          });
+        }
+      } else {
+        // Chrysanthemum romântico
+        const count = 88;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = (1.2 + Math.pow(Math.random(), 0.65) * 4.2) * scale;
+          const pColor = i % 3 === 0 ? secondColor : color;
+          addParticle(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, pColor, {
+            size: 1.6 + Math.random() * 1.1,
+            drag: 0.962,
+            gravity: 0.044,
+            decay: 0.0085 + Math.random() * 0.0045,
+            twinkle: Math.random() < 0.65
+          });
+        }
+      }
+
+      // Poeira de brilho extra ao redor
+      for (let i = 0; i < 16; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = Math.random() * 1.5 * scale;
+        addParticle(x, y, Math.cos(a) * sp, Math.sin(a) * sp, ROMANTIC_PALETTE[4], {
+          size: 1.3,
+          drag: 0.94,
+          gravity: 0.015,
+          decay: 0.018 + Math.random() * 0.008,
+          twinkle: true
+        });
+      }
+
+      // Revela a frase vinculada a este fogo
+      if (phraseIndex !== null && phraseIndex < CONFIG.phrases.length) {
+        revealPhrase(phraseIndex, x, y);
+      }
+    }
+
+    function addParticle(x, y, vx, vy, color, opts = {}) {
+      particles.push({
+        x, y,
+        px: x, py: y,
+        vx, vy,
+        color,
+        alpha: 1,
+        decay: opts.decay || 0.011,
+        drag: opts.drag || 0.96,
+        gravity: opts.gravity || 0.04,
+        size: opts.size || 2,
+        twinkle: Boolean(opts.twinkle),
+        longTrail: Boolean(opts.longTrail),
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+
+    /* =========================================================================
+       FRASES CARINHOSAS -> VOO ATÉ A CONSTELAÇÃO DE CORAÇÃO
+       ========================================================================= */
+    function revealPhrase(index, burstX, burstY) {
+      const text = CONFIG.phrases[index];
+      const targetPt = constellationPoints[index];
+      if (!targetPt) return;
+
+      sound.playChime(index);
+
+      const el = document.createElement("div");
+      el.className = "flying-phrase";
+      el.textContent = text;
+
+      // Posiciona próximo ao foco da explosão, mas sempre dentro da área segura mobile
+      const safeX = Math.max(width * 0.24, Math.min(width * 0.76, burstX));
+      const safeY = Math.max(height * 0.22, Math.min(height * 0.56, burstY));
+      el.style.left = `${safeX}px`;
+      el.style.top = `${safeY}px`;
+      phraseStage.appendChild(el);
+
+      // Entra suavemente com brilho
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          el.classList.add("show");
+        });
+      });
+
+      const holdMs = index === CONFIG.phrases.length - 1 ? 2600 : Math.max(2000, Math.min(3100, 1450 + text.length * 24));
+
+      const dockTimer = setTimeout(() => {
+        // Voa e encolhe em direção ao ponto exato na constelação de coração
+        el.classList.remove("show");
+        el.classList.add("dock");
+        el.style.left = `${targetPt.x}px`;
+        el.style.top = `${targetPt.y}px`;
+
+        // Ativa a estrela da constelação quando a frase chega perto
+        const lightTimer = setTimeout(() => {
+          lightConstellationNode(index);
+        }, 760);
+        activePhraseTimers.push(lightTimer);
+
+        const cleanupTimer = setTimeout(() => {
+          el.remove();
+        }, 1250);
+        activePhraseTimers.push(cleanupTimer);
+      }, holdMs);
+
+      activePhraseTimers.push(dockTimer);
+    }
+
+    function lightConstellationNode(index) {
+      if (litNodes.some(n => n.index === index)) return;
+      litNodes.push({
+        index,
+        appear: 0,
+        twinklePhase: Math.random() * Math.PI * 2
+      });
+      litNodes.sort((a, b) => a.index - b.index);
+
+      const pt = constellationPoints[index];
+      if (pt) {
+        // Estourinho cintilante dourado quando a estrela acende
+        for (let i = 0; i < 16; i++) {
+          const a = (i / 16) * Math.PI * 2;
+          const sp = 0.7 + Math.random() * 1.4;
+          addParticle(pt.x, pt.y, Math.cos(a) * sp, Math.sin(a) * sp, ROMANTIC_PALETTE[0], {
+            size: 1.5,
+            drag: 0.92,
+            gravity: 0.005,
+            decay: 0.025,
+            twinkle: true
+          });
+        }
+      }
+
+      // Quando a 12ª estrela se junta ao coração, fecha o ciclo e inicia o Grand Finale!
+      if (litNodes.length >= CONFIG.phrases.length && !finaleTriggered) {
+        finaleTriggered = true;
+        constellationClosed = true;
+        startGrandFinale();
+      }
+    }
+
+    /* =========================================================================
+       DESENHO DA CONSTELAÇÃO DE CORAÇÃO
+       ========================================================================= */
+    function drawConstellation(now) {
+      if (litNodes.length === 0) return;
+
+      // Evolui a animação de aparecimento de cada estrela
+      litNodes.forEach(n => {
+        if (n.appear < 1) n.appear = Math.min(1, n.appear + 0.035);
+      });
+
+      if (constellationClosed && constellationCloseAnim < 1) {
+        constellationCloseAnim = Math.min(1, constellationCloseAnim + 0.022);
+      }
+
+      // Halo romântico por trás do coração completo
+      if (constellationClosed) {
+        const cx = width * 0.5;
+        const cy = Math.min(height * 0.34, height - 240);
+        const pulse = 0.5 + 0.5 * Math.sin(now * 0.0018);
+        const rad = Math.min(width, height) * 0.34;
+        const aura = ctx.createRadialGradient(cx, cy, 10, cx, cy, rad);
+        aura.addColorStop(0, `rgba(245, 184, 198, ${0.11 + pulse * 0.06})`);
+        aura.addColorStop(0.55, `rgba(247, 226, 163, ${0.05 + pulse * 0.03})`);
+        aura.addColorStop(1, "rgba(247, 226, 163, 0)");
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Linhas finas e luminosas conectando uma estrela à próxima
+      ctx.save();
+      ctx.lineCap = "round";
+
+      for (let i = 0; i < litNodes.length - 1; i++) {
+        const aNode = litNodes[i];
+        const bNode = litNodes[i + 1];
+        if (bNode.index !== aNode.index + 1) continue;
+        const p1 = constellationPoints[aNode.index];
+        const p2 = constellationPoints[bNode.index];
+        if (!p1 || !p2) continue;
+
+        const alpha = (0.34 + 0.14 * Math.sin(now * 0.002 + i * 0.6)) * bNode.appear;
+        ctx.strokeStyle = `rgba(247, 226, 163, ${alpha})`;
+        ctx.lineWidth = constellationClosed ? 1.35 : 1.05;
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(
+          p1.x + (p2.x - p1.x) * bNode.appear,
+          p1.y + (p2.y - p1.y) * bNode.appear
+        );
+        ctx.stroke();
+
+        // Brilho viajando delicadamente ao longo das linhas quando fechado
+        if (constellationClosed) {
+          const travel = ((now * 0.00045 + i * 0.14) % 1);
+          const gx = p1.x + (p2.x - p1.x) * travel;
+          const gy = p1.y + (p2.y - p1.y) * travel;
+          ctx.fillStyle = "rgba(255, 250, 240, 0.72)";
+          ctx.beginPath();
+          ctx.arc(gx, gy, 1.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Linha de fechamento do coração (12 -> 1)
+      if (constellationClosed) {
+        const pLast = constellationPoints[CONFIG.phrases.length - 1];
+        const pFirst = constellationPoints[0];
+        if (pLast && pFirst) {
+          ctx.strokeStyle = `rgba(247, 226, 163, ${0.46 * constellationCloseAnim})`;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(pLast.x, pLast.y);
+          ctx.lineTo(
+            pLast.x + (pFirst.x - pLast.x) * constellationCloseAnim,
+            pLast.y + (pFirst.y - pLast.y) * constellationCloseAnim
+          );
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
+
+      // Desenha cada estrela (nó) da constelação
+      litNodes.forEach(node => {
+        const pt = constellationPoints[node.index];
+        if (!pt) return;
+        const tw = 0.78 + 0.22 * Math.sin(now * 0.0032 + node.twinklePhase);
+        const r = (constellationClosed ? 3.5 : 3.0) * node.appear * tw;
+
+        // Halo externo
+        const glowR = r * 5.2;
+        const grad = ctx.createRadialGradient(pt.x, pt.y, 0.2, pt.x, pt.y, glowR);
+        grad.addColorStop(0, `rgba(255, 250, 240, ${0.88 * node.appear})`);
+        grad.addColorStop(0.35, `rgba(247, 226, 163, ${0.45 * node.appear})`);
+        grad.addColorStop(1, "rgba(247, 226, 163, 0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, glowR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Pontas de estrela de 4 raios
+        const spike = r * 2.9;
+        ctx.strokeStyle = `rgba(255, 250, 240, ${0.62 * node.appear * tw})`;
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(pt.x - spike, pt.y);
+        ctx.lineTo(pt.x + spike, pt.y);
+        ctx.moveTo(pt.x, pt.y - spike);
+        ctx.lineTo(pt.x, pt.y + spike);
+        ctx.stroke();
+
+        // Núcleo brilhante
+        ctx.fillStyle = `rgba(255, 253, 245, ${node.appear})`;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, Math.max(1.8, r * 0.72), 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    /* =========================================================================
+       GRAND FINALE — Show Automático (~5,5s) + Carta Glassmorphism
+       ========================================================================= */
+    function startGrandFinale() {
+      sound.playFinaleChord();
+      replayTopBtn.classList.remove("hidden-soft");
+
+      // Sequência coreografada de fogos simultâneos ao fundo por ~5.2 segundos
+      const waveShapes = ["heart", "star", "willow", "chrysanthemum", "ring"];
+      const waves = [
+        { delay: 200,  count: 3, shape: "heart" },
+        { delay: 1050, count: 2, shape: "willow" },
+        { delay: 1900, count: 3, shape: "star" },
+        { delay: 2750, count: 3, shape: "chrysanthemum" },
+        { delay: 3600, count: 2, shape: "ring" },
+        { delay: 4300, count: 4, shape: "heart" },
+        { delay: 5000, count: 3, shape: "willow" }
+      ];
+
+      waves.forEach(w => {
+        const timer = setTimeout(() => {
+          for (let i = 0; i < w.count; i++) {
+            const tx = width * (0.14 + (i + 0.5) * (0.72 / w.count) + (Math.random() - 0.5) * 0.08);
+            const ty = height * (0.16 + Math.random() * 0.36);
+            launchFirework(tx, ty, {
+              shape: i % 2 === 0 ? w.shape : waveShapes[(i + 2) % waveShapes.length],
+              color: pickColor(),
+              fast: true,
+              soft: i > 1,
+              scale: 0.9 + Math.random() * 0.32
+            });
+          }
+        }, w.delay);
+        autoShowTimers.push(timer);
+      });
+
+      // Após o ápice do show (~5.5s), surge suavemente a Carta Final
+      const cardTimer = setTimeout(() => {
+        finaleCardShown = true;
+        finaleBackdrop.classList.add("open");
+        openLetterBtn.classList.remove("hidden-soft");
+
+        // Mantém fogos ocasionais suaves atrás da carta
+        if (bonusInterval) clearInterval(bonusInterval);
+        bonusInterval = setInterval(() => {
+          const tx = width * (0.14 + Math.random() * 0.72);
+          const ty = height * (0.14 + Math.random() * 0.36);
+          const shape = Math.random() < 0.35 ? "heart" : (Math.random() < 0.55 ? "willow" : "chrysanthemum");
+          launchFirework(tx, ty, {
+            shape,
+            soft: true,
+            scale: 0.8 + Math.random() * 0.25
+          });
+        }, 2900);
+      }, 5450);
+
+      autoShowTimers.push(cardTimer);
+    }
+
+    /* =========================================================================
+       LOOP PRINCIPAL DE RENDERIZAÇÃO
+       ========================================================================= */
+    function render(now) {
+      // Limpa com transparência para deixar o gradiente CSS do céu sempre nítido
+      ctx.clearRect(0, 0, width, height);
+
+      // Flash suave atmosférico de cada explosão
+      if (skyFlash.alpha > 0.004) {
+        const fx = skyFlash.x * width;
+        const fy = skyFlash.y * height;
+        const fGrad = ctx.createRadialGradient(fx, fy, 10, fx, fy, Math.max(width, height) * 0.55);
+        fGrad.addColorStop(0, `rgba(${skyFlash.rgb}, ${skyFlash.alpha})`);
+        fGrad.addColorStop(1, `rgba(${skyFlash.rgb}, 0)`);
+        ctx.fillStyle = fGrad;
+        ctx.fillRect(0, 0, width, height);
+        skyFlash.alpha *= 0.91;
+      }
+
+      // Lua suave no canto superior direito
+      drawMoon(now);
+
+      // Estrelas piscando em ritmos diferentes
+      for (let i = 0; i < bgStars.length; i++) {
+        const st = bgStars[i];
+        const alpha = st.baseAlpha * (0.48 + 0.52 * Math.sin(now * st.speed + st.phase));
+        ctx.fillStyle = `rgba(${st.color}, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Estrelas cadentes
+      updateAndDrawShootingStars(now);
+
+      // Constelação de coração e linhas de luz
+      drawConstellation(now);
+
+      // Ondinhas suaves de toque no céu
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.r += 2.1;
+        rp.alpha -= 0.028;
+        if (rp.alpha <= 0) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        ctx.strokeStyle = `rgba(247, 226, 163, ${rp.alpha})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Foguetes subindo do horizonte
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.progress += r.speed;
+        const t = Math.min(1, r.progress);
+        // Easing suave de subida
+        const ease = 1 - Math.pow(1 - t, 2.2);
+        const arcX = Math.sin(t * Math.PI) * r.curveOffset;
+        r.x = r.startX + (r.targetX - r.startX) * t + arcX;
+        r.y = r.startY + (r.targetY - r.startY) * ease;
+
+        r.trail.push({ x: r.x, y: r.y });
+        if (r.trail.length > 14) r.trail.shift();
+
+        if (r.trail.length > 1) {
+          for (let j = 1; j < r.trail.length; j++) {
+            const frac = j / r.trail.length;
+            ctx.strokeStyle = `rgba(${r.color.rgb}, ${frac * 0.72})`;
+            ctx.lineWidth = frac * 2.2;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(r.trail[j - 1].x, r.trail[j - 1].y);
+            ctx.lineTo(r.trail[j].x, r.trail[j].y);
+            ctx.stroke();
+          }
+        }
+
+        ctx.fillStyle = "#fffaf0";
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (t >= 1) {
+          rockets.splice(i, 1);
+          explodeRocket(r);
+        }
+      }
+
+      // Partículas dos fogos (modo aditivo deixa o brilho mágico!)
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.px = p.x;
+        p.py = p.y;
+        p.vx *= p.drag;
+        p.vy *= p.drag;
+        p.vy += p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0.01) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        const tw = p.twinkle ? (0.62 + 0.38 * Math.sin(now * 0.02 + p.phase)) : 1;
+        const drawAlpha = Math.max(0, Math.min(1, p.alpha * tw));
+
+        // Rastro suave
+        const trailStretch = p.longTrail ? 2.4 : 1.3;
+        ctx.strokeStyle = `rgba(${p.color.rgb}, ${drawAlpha * 0.62})`;
+        ctx.lineWidth = p.size * 0.85;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(p.px - (p.x - p.px) * trailStretch, p.py - (p.y - p.py) * trailStretch);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+
+        // Cabeça brilhante
+        ctx.fillStyle = `rgba(${p.color.rgb}, ${drawAlpha})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 0.72, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.alpha > 0.55) {
+          ctx.fillStyle = `rgba(255, 252, 245, ${drawAlpha * 0.65})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 0.34, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+
+    /* =========================================================================
+       INTERAÇÃO (Toque / Clique no Céu)
+       ========================================================================= */
+    function showStarTooltip(nodeIndex) {
+      const text = CONFIG.phrases[nodeIndex];
+      starTooltip.innerHTML = `<span class="tt-num">✦ Estrela ${nodeIndex + 1} de ${CONFIG.phrases.length} ✦</span>"${text}"`;
+      starTooltip.classList.add("visible");
+      if (tooltipTimer) clearTimeout(tooltipTimer);
+      tooltipTimer = setTimeout(() => {
+        starTooltip.classList.remove("visible");
+      }, 3400);
+    }
+
+    function findTouchedStar(x, y) {
+      const hitRadius = 26;
+      let best = -1;
+      let bestDist = hitRadius;
+      litNodes.forEach(n => {
+        const pt = constellationPoints[n.index];
+        if (!pt) return;
+        const d = Math.hypot(x - pt.x, y - pt.y);
+        if (d < bestDist) {
+          bestDist = d;
+          best = n.index;
+        }
+      });
+      return best;
+    }
+
+    function handleSkyTap(clientX, clientY) {
+      // Inicia o Web Audio na primeira interação (requisito dos navegadores mobile)
+      sound.init();
+
+      if (!started) {
+        started = true;
+        introOverlay.classList.add("fade-out");
+        progressBar.classList.add("visible");
+      }
+
+      // Se a carta final estiver aberta, não dispara atrás sem querer
+      if (finaleBackdrop.classList.contains("open")) return;
+
+      // Ondinha dourada no local do toque
+      ripples.push({ x: clientX, y: clientY, r: 4, alpha: 0.72 });
+
+      // Após a constelação completa, tocar perto de uma estrela mostra a frase novamente
+      if (constellationClosed) {
+        const hitIdx = findTouchedStar(clientX, clientY);
+        if (hitIdx !== -1) {
+          showStarTooltip(hitIdx);
+          return;
+        }
+        // Também permite continuar soltando fogos livres no céu!
+        const shapes = ["heart", "star", "willow", "chrysanthemum", "ring"];
+        launchFirework(clientX, clientY, {
+          shape: shapes[Math.floor(Math.random() * shapes.length)],
+          color: pickColor(),
+          scale: 0.95 + Math.random() * 0.25
+        });
+        return;
+      }
+
+      // Evita disparos duplos acidentais em menos de 480ms para manter o ritmo poético
+      const now = performance.now();
+      if (now - lastPhraseTime < 480 && revealedCount > 0) {
+        return;
+      }
+
+      if (revealedCount < CONFIG.phrases.length) {
+        lastPhraseTime = now;
+        const idx = revealedCount;
+        revealedCount++;
+        progressDots[idx].classList.add("lit");
+
+        const color = ROMANTIC_PALETTE[idx % ROMANTIC_PALETTE.length];
+        const shape = CHOREOGRAPHY[idx] || "chrysanthemum";
+        launchFirework(clientX, clientY, {
+          shape,
+          color,
+          phraseIndex: idx,
+          scale: shape === "heart" ? 1.05 : 1.0
+        });
+      }
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      handleSkyTap(e.clientX, e.clientY);
+    });
+
+    /* Botão de Som */
+    soundBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!sound.ctx) {
+        sound.init();
+        return;
+      }
+      sound.toggleMute();
+    });
+
+    /* Botões da Carta Final e Replay */
+    admireSkyBtn.addEventListener("click", () => {
+      finaleBackdrop.classList.remove("open");
+      openLetterBtn.classList.remove("hidden-soft");
+      replayTopBtn.classList.remove("hidden-soft");
+      skyHint.classList.add("visible");
+      setTimeout(() => skyHint.classList.remove("visible"), 5200);
+    });
+
+    openLetterBtn.addEventListener("click", () => {
+      finaleBackdrop.classList.add("open");
+    });
+
+    function resetExperience() {
+      autoShowTimers.forEach(t => clearTimeout(t));
+      autoShowTimers = [];
+      activePhraseTimers.forEach(t => clearTimeout(t));
+      activePhraseTimers = [];
+      if (bonusInterval) {
+        clearInterval(bonusInterval);
+        bonusInterval = null;
+      }
+      if (tooltipTimer) {
+        clearTimeout(tooltipTimer);
+        tooltipTimer = null;
+      }
+
+      phraseStage.innerHTML = "";
+      starTooltip.classList.remove("visible");
+      skyHint.classList.remove("visible");
+      finaleBackdrop.classList.remove("open");
+      openLetterBtn.classList.add("hidden-soft");
+      replayTopBtn.classList.add("hidden-soft");
+      progressBar.classList.remove("visible");
+      progressDots.forEach(d => d.classList.remove("lit"));
+
+      started = false;
+      revealedCount = 0;
+      finaleTriggered = false;
+      finaleCardShown = false;
+      constellationClosed = false;
+      constellationCloseAnim = 0;
+      lastPhraseTime = 0;
+      litNodes = [];
+      rockets = [];
+      particles = [];
+      ripples = [];
+      skyFlash.alpha = 0;
+
+      introOverlay.classList.remove("fade-out");
+    }
+
+    replayBtn.addEventListener("click", resetExperience);
+    replayTopBtn.addEventListener("click", resetExperience);
+  </script>
+</body>
+</html>
